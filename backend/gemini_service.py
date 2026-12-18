@@ -7,7 +7,7 @@ from db_service import get_schema
 load_dotenv()
 
 client = Groq(api_key=os.environ["GROQ_API_KEY"])
-MODEL = "llama-3.3-70b-versatile"
+MODEL = "openai/gpt-oss-120b"
 
 _history: list[dict] = []
 MAX_HISTORY = 6
@@ -58,7 +58,8 @@ Rules:
             {"role": "user", "content": user_question},
         ],
         temperature=0,
-        max_tokens=512,
+        max_completion_tokens=2048,
+        reasoning_effort="low",
     )
 
     raw = response.choices[0].message.content.strip()
@@ -92,7 +93,8 @@ def summarize_results(question: str, columns: list, rows: list) -> str:
             },
         ],
         temperature=0.3,
-        max_tokens=150,
+        max_completion_tokens=1024,
+        reasoning_effort="low",
     )
 
     return response.choices[0].message.content.strip()
